@@ -805,9 +805,14 @@ ui.copySha.addEventListener('click', copySha);
 ui.editionSwitch.addEventListener('click', async (event) => {
   const button = event.target.closest('.edition-option');
   if (!button || button.classList.contains('is-active')) return;
+  const previousDefault = info.defaultDir;
   const updated = await bridge.setEdition(button.dataset.edition);
   if (!updated) return;
-  info = { ...info, ...updated };
+  info = { ...info, ...updated, edition: updated.edition || updated.id, editionLabel: updated.editionLabel || updated.label };
+  if (currentDir === previousDefault && updated.defaultDir) {
+    currentDir = updated.defaultDir;
+    renderDest();
+  }
   renderEdition();
   await refresh();
 });

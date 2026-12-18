@@ -49,7 +49,7 @@ if (screenshotPath) {
 
 function getDefaultDir() {
   const downloads = app.getPath('downloads');
-  return path.join(downloads, `Anymous-${constants.VERSION}`);
+  return path.join(downloads, `Anymous-${constants.EDITIONS[currentEdition].version}`);
 }
 
 function ensureDefaultDir() {
@@ -388,7 +388,7 @@ function registerIpc() {
 
   ipcMain.handle('app:set-edition', (_event, id) => {
     if (typeof id !== 'string' || !applyEdition(id)) return null;
-    return editionInfo();
+    return { ...editionInfo(), defaultDir: ensureDefaultDir() };
   });
 
   ipcMain.handle('fs:list-dir', async (_event, rawDir) => {
