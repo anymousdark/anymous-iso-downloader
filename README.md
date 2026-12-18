@@ -39,9 +39,9 @@ já a define). As URLs, tamanhos e hashes de cada edição estão em
 
 | Ficheiro | Destino |
 |---|---|
-| `dist/anymous-iso-downloader_1.0.2_amd64.deb` | Debian/Anymous |
-| `dist/Anymous-ISO-Downloader-1.0.2-Setup.exe` | Instalador Windows x64 (recomendado) |
-| `dist/Anymous-ISO-Downloader-1.0.2-win64.zip` | Windows x64 portátil (contém `AnymousISO.exe`) |
+| `dist/anymous-iso-downloader_1.0.3_amd64.deb` | Debian/Anymous |
+| `dist/Anymous-ISO-Downloader-1.0.3-Setup.exe` | Instalador Windows x64 (recomendado) |
+| `dist/Anymous-ISO-Downloader-1.0.3-win64.zip` | Windows x64 portátil (contém `AnymousISO.exe`) |
 | `dist/linux/...` | Aplicação Linux não empacotada |
 | `dist/win/app/...` | Aplicação Windows não empacotada |
 | `dist/SHA256SUMS.txt` | Hashes dos artefactos gerados |
@@ -49,7 +49,7 @@ já a define). As URLs, tamanhos e hashes de cada edição estão em
 ## Instalar no Anymous/Debian
 
 ```bash
-sudo apt install ./dist/anymous-iso-downloader_1.0.2_amd64.deb
+sudo apt install ./dist/anymous-iso-downloader_1.0.3_amd64.deb
 ```
 
 Depois abre **Anymous ISO Downloader** no menu de aplicações, ou executa:
@@ -66,7 +66,7 @@ O pacote instala em `/opt/anymous-iso-downloader`, cria o atalho
 
 ### Instalador (recomendado)
 
-1. Executa `Anymous-ISO-Downloader-1.0.2-Setup.exe`.
+1. Executa `Anymous-ISO-Downloader-1.0.3-Setup.exe`.
 2. O instalador é por utilizador (não pede administrador) e instala em
    `%LOCALAPPDATA%\Programs\Anymous ISO Downloader`.
 3. No fim, podes abrir a app imediatamente. São criados atalhos no ambiente de
@@ -75,7 +75,7 @@ O pacote instala em `/opt/anymous-iso-downloader`, cria o atalho
 
 ### Versão portátil
 
-1. Extrai **todo** o conteúdo do ZIP `Anymous-ISO-Downloader-1.0.2-win64.zip`.
+1. Extrai **todo** o conteúdo do ZIP `Anymous-ISO-Downloader-1.0.3-win64.zip`.
 2. Executa `AnymousISO.exe`.
 
 Em qualquer dos casos, se o SmartScreen avisar, usa

@@ -7,7 +7,7 @@ const crypto = require('node:crypto');
 const { EventEmitter, once } = require('node:events');
 
 const TEMP_DIR_NAME = '.anymous-iso-downloader';
-const USER_AGENT = 'Anymous-ISO-Downloader/1.0.2';
+const USER_AGENT = 'Anymous-ISO-Downloader/1.0.3';
 
 function sleep(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));

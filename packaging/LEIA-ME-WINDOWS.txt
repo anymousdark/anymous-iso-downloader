@@ -1,4 +1,4 @@
-Anymous ISO Downloader 1.0.2 — Windows x64
+Anymous ISO Downloader 1.0.3 — Windows x64
 ==========================================
 
 1. Extrai TODO o conteúdo deste ZIP para uma pasta (não executes diretamente

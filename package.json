@@ -1,7 +1,7 @@
 {
   "name": "anymous-iso-downloader",
   "productName": "Anymous ISO Downloader",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "Descarregador gráfico da ISO Anymous 18.1-r4 com verificação SHA-256.",
   "main": "main.js",
   "author": "Anymous",
