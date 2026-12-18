@@ -14,7 +14,7 @@
         <img class="brand-icon" src="icon.png" width="38" height="38" alt="">
         <div class="brand-copy">
           <h1>Anymous ISO Downloader</h1>
-          <p>Anymous 18.1-r4 <span class="sep">·</span> amd64 <span class="sep">·</span> 3,90 GB</p>
+          <p id="heroEdition">Anymous 18.1-r4 <span class="sep">·</span> amd64 <span class="sep">·</span> 3,90 GB</p>
         </div>
       </div>
       <span class="version-chip">v<span id="appVersion">1.0.3</span></span>
@@ -53,16 +53,7 @@
             <span>Origem</span>
             <span class="mono">github.com/anymousdark/anymous-os</span>
           </div>
-          <div class="source-row">
-            <span class="source-index mono">01</span>
-            <span class="source-name mono">Anymous-18.1-r4-amd64.iso.part-00</span>
-            <span class="source-size mono">1,99 GB</span>
-          </div>
-          <div class="source-row">
-            <span class="source-index mono">02</span>
-            <span class="source-name mono">Anymous-18.1-r4-amd64.iso.part-01</span>
-            <span class="source-size mono">1,91 GB</span>
-          </div>
+          <div id="sourceRows"></div>
         </div>
 
         <ol class="steps" aria-label="Fases">
@@ -119,6 +110,7 @@
             </button>
           </div>
           <div class="panel-body">
+            <div class="edition-switch" id="editionSwitch" role="radiogroup" aria-label="Edição da ISO"></div>
             <div class="field">
               <span class="field-label">Nome</span>
               <span class="field-value mono" id="isoName">Anymous-18.1-r4-amd64.iso</span>
@@ -165,7 +157,7 @@
     </main>
 
     <footer class="footer">
-      <span>Anymous 18.1-r4 <span class="sep">·</span> 2 partes <span class="sep">·</span> 3,90 GB</span>
+      <span id="footerEdition">Anymous 18.1-r4 <span class="sep">·</span> 2 partes <span class="sep">·</span> 3,90 GB</span>
       <span class="footer-note">Verificação SHA-256 antes de concluir</span>
     </footer>
   </div>

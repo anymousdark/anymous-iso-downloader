@@ -39,7 +39,7 @@ if [[ -f deb/opt/anymous-iso-downloader/chrome-sandbox ]]; then
 fi
 
 ln -sf "/opt/anymous-iso-downloader/${EXE_NAME}" "deb/usr/bin/${EXE_NAME}"
-cp -f packaging/anymous-iso-downloader.desktop packaging/anymous-iso-downloader-mini.desktop deb/usr/share/applications/
+cp -f packaging/anymous-iso-downloader.desktop deb/usr/share/applications/
 cp -f assets/icon.png deb/usr/share/icons/hicolor/512x512/apps/anymous-iso-downloader.png
 
 INSTALLED_SIZE="$(du -sk deb/opt/anymous-iso-downloader | awk '{print $1}')"

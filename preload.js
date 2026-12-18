@@ -4,6 +4,7 @@ const { contextBridge, ipcRenderer } = require('electron');
 
 contextBridge.exposeInMainWorld('api', {
   getInfo: () => ipcRenderer.invoke('app:info'),
+  setEdition: (edition) => ipcRenderer.invoke('app:set-edition', edition),
   listDir: (dir) => ipcRenderer.invoke('fs:list-dir', dir),
   makeDir: (parent, name) => ipcRenderer.invoke('fs:make-dir', parent, name),
   inspect: (dir) => ipcRenderer.invoke('download:inspect', dir),

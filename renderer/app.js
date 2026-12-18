@@ -24,6 +24,10 @@ const ui = {
   app: $('app'),
   appVersion: $('appVersion'),
   isoName: $('isoName'),
+  sourceRows: $('sourceRows'),
+  editionSwitch: $('editionSwitch'),
+  heroEdition: $('heroEdition'),
+  footerEdition: $('footerEdition'),
   totalSize: $('totalSize'),
   partsCount: $('partsCount'),
   sha: $('sha'),
@@ -712,6 +716,65 @@ async function selectPickerFolder() {
   await refresh();
 }
 
+/* ---------- Edição (completa / mini) ---------- */
+
+function renderEdition() {
+  if (!info) return;
+
+  ui.isoName.textContent = info.isoName;
+  ui.isoName.title = info.isoName;
+  ui.totalSize.textContent = formatBytes(info.totalSize);
+  ui.partsCount.textContent = String(info.partsCount || 1);
+  ui.sha.textContent = info.sha256;
+
+  const label = info.editionLabel || info.isoName;
+  const parts = info.partsCount || 1;
+  if (ui.heroEdition) {
+    ui.heroEdition.textContent = `${label} · amd64 · ${formatBytes(info.totalSize)}`;
+  }
+  if (ui.footerEdition) {
+    ui.footerEdition.textContent = `${label} · ${parts} parte${parts === 1 ? '' : 's'} · ${formatBytes(info.totalSize)}`;
+  }
+
+  if (ui.editionSwitch) {
+    ui.editionSwitch.textContent = '';
+    for (const edition of info.editions || []) {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'edition-option' + (edition.id === info.edition ? ' is-active' : '');
+      button.dataset.edition = edition.id;
+      button.setAttribute('role', 'radio');
+      button.setAttribute('aria-checked', edition.id === info.edition ? 'true' : 'false');
+      button.title = edition.label;
+      button.textContent = edition.id === 'mini' ? 'Mini' : 'Completa';
+      ui.editionSwitch.appendChild(button);
+    }
+  }
+
+  if (ui.sourceRows) {
+    ui.sourceRows.textContent = '';
+    for (const [index, part] of (info.parts || []).entries()) {
+      const row = document.createElement('div');
+      row.className = 'source-row';
+
+      const number = document.createElement('span');
+      number.className = 'source-index mono';
+      number.textContent = String(index + 1).padStart(2, '0');
+
+      const name = document.createElement('span');
+      name.className = 'source-name mono';
+      name.textContent = part.name === 'iso' ? info.isoName : `${info.isoName}.${part.name}`;
+
+      const size = document.createElement('span');
+      size.className = 'source-size mono';
+      size.textContent = formatBytes(part.size);
+
+      row.append(number, name, size);
+      ui.sourceRows.appendChild(row);
+    }
+  }
+}
+
 /* ---------- Inicialização ---------- */
 
 async function init() {
@@ -721,11 +784,7 @@ async function init() {
     picker.places = info.places || [];
 
     if (info.appVersion) ui.appVersion.textContent = info.appVersion;
-    ui.isoName.textContent = info.isoName;
-    ui.isoName.title = info.isoName;
-    ui.totalSize.textContent = formatBytes(info.totalSize);
-    if (info.partsCount) ui.partsCount.textContent = String(info.partsCount);
-    ui.sha.textContent = info.sha256;
+    renderEdition();
 
     renderDest();
     await refresh();
@@ -743,6 +802,15 @@ ui.clean.addEventListener('click', clean);
 ui.removeFinal.addEventListener('click', removeFinal);
 ui.open.addEventListener('click', openFolder);
 ui.copySha.addEventListener('click', copySha);
+ui.editionSwitch.addEventListener('click', async (event) => {
+  const button = event.target.closest('.edition-option');
+  if (!button || button.classList.contains('is-active')) return;
+  const updated = await bridge.setEdition(button.dataset.edition);
+  if (!updated) return;
+  info = { ...info, ...updated };
+  renderEdition();
+  await refresh();
+});
 
 ui.pickerClose.addEventListener('click', closePicker);
 ui.pickerCancel.addEventListener('click', closePicker);

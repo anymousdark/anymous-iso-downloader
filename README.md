@@ -6,14 +6,14 @@ ficheiro final na pasta escolhida — incluindo uma pen **Ventoy**.
 
 ## Edições
 
-| Edição | Como abrir | ISO |
-|---|---|---|
-| Completa | atalho **Anymous ISO Downloader** | `Anymous-18.1-r4-amd64.iso` (2 partes) |
-| Mini | atalho **Anymous ISO Downloader (mini)** | `Anymous-18.5-mini-amd64.iso` (1 ficheiro) |
+Uma só app: a edição escolhe-se **dentro da interface** (Completa / Mini).
 
-A edição é escolhida pela variável `ANYMOUS_ISO_EDITION=mini` (o atalho da mini
-já a define). As URLs, tamanhos e hashes de cada edição estão em
-`src/constants.js`.
+| Edição | ISO |
+|---|---|
+| Completa | `Anymous-18.1-r4-amd64.iso` (2 partes) |
+| Mini | `Anymous-18.5-mini-amd64.iso` (1 ficheiro) |
+
+As URLs, tamanhos e hashes de cada edição estão em `src/constants.js`.
 
 > A app nunca usa `dd` e nunca altera partições. Apenas cria ficheiros dentro
 > da pasta que escolheres.

@@ -929,3 +929,31 @@ ol { padding: 0; list-style: none; }
   body { overflow: auto; }
   .app { height: auto; min-height: 100vh; }
 }
+
+/* Seletor de edição (completa / mini) */
+.edition-switch {
+  display: inline-flex;
+  gap: 3px;
+  padding: 3px;
+  margin-bottom: 12px;
+  border-radius: var(--radius-sm);
+  background: var(--field);
+  border: 1px solid var(--border);
+}
+.edition-option {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 12px;
+  padding: 5px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.edition-option:hover { color: var(--text); }
+.edition-option.is-active {
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 600;
+}

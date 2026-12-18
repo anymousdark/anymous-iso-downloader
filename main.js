@@ -8,9 +8,34 @@ const path = require('node:path');
 const constants = require('./src/constants');
 const { Downloader, TEMP_DIR_NAME } = require('./src/downloader');
 
-const ISO_NAME = constants.ISO_NAME;
-const TOTAL_SIZE = constants.TOTAL_SIZE;
 const CHUNKS_PER_PART = constants.CHUNKS_PER_PART;
+
+// Edição escolhida pelo utilizador na interface (uma só app, uma só versão).
+let currentEdition = 'full';
+let ISO_NAME = constants.EDITIONS[currentEdition].isoName;
+let TOTAL_SIZE = constants.EDITIONS[currentEdition].totalSize;
+
+function editionInfo(id = currentEdition) {
+  const edition = constants.EDITIONS[id];
+  return {
+    id,
+    label: edition.label,
+    isoName: edition.isoName,
+    totalSize: edition.totalSize,
+    partsCount: edition.parts.length,
+    sha256: edition.sha256,
+    version: edition.version,
+    parts: edition.parts.map((part) => ({ name: part.name, size: part.size })),
+  };
+}
+
+function applyEdition(id) {
+  if (!constants.EDITIONS[id]) return false;
+  currentEdition = id;
+  ISO_NAME = constants.EDITIONS[id].isoName;
+  TOTAL_SIZE = constants.EDITIONS[id].totalSize;
+  return true;
+}
 
 let mainWindow = null;
 let downloader = null;
@@ -270,13 +295,14 @@ function sendToRenderer(event) {
 }
 
 function createDownloader(dir) {
+  const edition = constants.EDITIONS[currentEdition];
   const instance = new Downloader({
     destDir: dir,
-    isoName: ISO_NAME,
-    version: constants.VERSION,
-    totalSize: TOTAL_SIZE,
-    sha256: constants.SHA256,
-    parts: constants.PARTS.map((part) => ({ ...part })),
+    isoName: edition.isoName,
+    version: edition.version,
+    totalSize: edition.totalSize,
+    sha256: edition.sha256,
+    parts: edition.parts.map((part) => ({ ...part })),
     chunksPerPart: CHUNKS_PER_PART,
   });
   instance.on('update', sendToRenderer);
@@ -317,6 +343,14 @@ function createWindow() {
     if (screenshotPath) {
       setTimeout(async () => {
         try {
+          const summary = await mainWindow.webContents.executeJavaScript(`({
+            edition: document.querySelector('.edition-option.is-active')?.dataset.edition,
+            sources: document.querySelectorAll('#sourceRows .source-row').length,
+            isoName: document.getElementById('isoName').textContent,
+            parts: document.getElementById('partsCount').textContent,
+            footer: document.getElementById('footerEdition').textContent,
+          })`);
+          fs.writeFileSync(screenshotPath + '.json', JSON.stringify(summary));
           const image = await mainWindow.webContents.capturePage();
           fs.mkdirSync(path.dirname(screenshotPath), { recursive: true });
           fs.writeFileSync(screenshotPath, image.toPNG());
@@ -338,15 +372,24 @@ function registerIpc() {
   ipcMain.handle('app:info', () => ({
     version: constants.VERSION,
     appVersion: app.getVersion(),
+    edition: currentEdition,
+    editionLabel: constants.EDITIONS[currentEdition].label,
+    editions: Object.keys(constants.EDITIONS).map((id) => editionInfo(id)),
     isoName: ISO_NAME,
     totalSize: TOTAL_SIZE,
-    partsCount: constants.PARTS.length,
-    sha256: constants.SHA256,
+    partsCount: constants.EDITIONS[currentEdition].parts.length,
+    parts: editionInfo().parts,
+    sha256: constants.EDITIONS[currentEdition].sha256,
     defaultDir: ensureDefaultDir(),
     platform: process.platform,
     ventoyDrives: findVentoyDrives(),
     places: quickPlaces(),
   }));
+
+  ipcMain.handle('app:set-edition', (_event, id) => {
+    if (typeof id !== 'string' || !applyEdition(id)) return null;
+    return editionInfo();
+  });
 
   ipcMain.handle('fs:list-dir', async (_event, rawDir) => {
     const target =
