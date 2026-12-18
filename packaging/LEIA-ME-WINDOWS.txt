@@ -1,0 +1,26 @@
+Anymous ISO Downloader 1.0.2 — Windows x64
+==========================================
+
+1. Extrai TODO o conteúdo deste ZIP para uma pasta (não executes diretamente
+   de dentro do ZIP).
+
+2. Executa AnymousISO.exe.
+
+3. O Windows SmartScreen pode avisar que a app não é assinada. Clica em
+   "Mais informações" e depois em "Executar mesmo assim".
+
+4. Escolhe a pasta de destino. Para o Ventoy, escolhe a pasta da pen drive
+   (por exemplo, E:\). A app grava o ficheiro .iso na pasta escolhida e
+   verifica o SHA-256 no fim. Nunca usa dd nem altera partições.
+
+5. No fim, o ficheiro Anymous-18.1-r4-amd64.iso fica pronto a usar no Ventoy.
+   Se escolheste o disco do sistema, copia o .iso para a pen drive com o
+   Explorador de Ficheiros.
+
+Requisitos: Windows 10/11 x64. A app precisa de ~8 GB livres para os
+fragmentos temporários + ISO final.
+
+SHA-256 esperado:
+fd0a42a0b2c1cdea9e7dec876626bbab8259517b77e8cbdab05f5563d005b3b7
+
+Tamanho: 3.897.638.912 bytes (3,90 GB)

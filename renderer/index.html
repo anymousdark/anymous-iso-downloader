@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Anymous ISO Downloader</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app" id="app" data-phase="idle">
+    <header class="topbar">
+      <div class="brand">
+        <img class="brand-icon" src="icon.png" width="38" height="38" alt="">
+        <div class="brand-copy">
+          <h1>Anymous ISO Downloader</h1>
+          <p>Anymous 18.1-r4 <span class="sep">·</span> amd64 <span class="sep">·</span> 3,90 GB</p>
+        </div>
+      </div>
+      <span class="version-chip">v<span id="appVersion">1.0.2</span></span>
+    </header>
+
+    <main class="layout">
+      <section class="panel transfer-panel" aria-label="Estado da transferência">
+        <div class="phase-row">
+          <span class="phase-dot" aria-hidden="true"></span>
+          <span class="phase-label" id="phase">Pronto</span>
+        </div>
+
+        <div class="percent" id="percent">0%</div>
+
+        <div class="progress-track" id="progressTrack" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Progresso da transferência">
+          <div class="progress-fill" id="bar"></div>
+        </div>
+
+        <div class="metrics">
+          <div class="metric">
+            <span class="metric-label">Transferido</span>
+            <span class="metric-value mono" id="bytes">0 B / 3,9 GB</span>
+          </div>
+          <div class="metric">
+            <span class="metric-label">Velocidade</span>
+            <span class="metric-value mono" id="speed">—</span>
+          </div>
+          <div class="metric">
+            <span class="metric-label">Tempo restante</span>
+            <span class="metric-value" id="eta">—</span>
+          </div>
+        </div>
+
+        <div class="source-parts" aria-label="Partes de origem">
+          <div class="source-head">
+            <span>Origem</span>
+            <span class="mono">github.com/anymousdark/anymous-os</span>
+          </div>
+          <div class="source-row">
+            <span class="source-index mono">01</span>
+            <span class="source-name mono">Anymous-18.1-r4-amd64.iso.part-00</span>
+            <span class="source-size mono">1,99 GB</span>
+          </div>
+          <div class="source-row">
+            <span class="source-index mono">02</span>
+            <span class="source-name mono">Anymous-18.1-r4-amd64.iso.part-01</span>
+            <span class="source-size mono">1,91 GB</span>
+          </div>
+        </div>
+
+        <ol class="steps" aria-label="Fases">
+          <li class="step" data-step="0">
+            <span class="step-index">1</span>
+            <span class="step-label">Descarregar</span>
+          </li>
+          <li class="step-line" aria-hidden="true"></li>
+          <li class="step" data-step="1">
+            <span class="step-index">2</span>
+            <span class="step-label">Juntar</span>
+          </li>
+          <li class="step-line" aria-hidden="true"></li>
+          <li class="step" data-step="2">
+            <span class="step-index">3</span>
+            <span class="step-label">Verificar SHA-256</span>
+          </li>
+        </ol>
+
+        <div class="feedback" aria-live="polite">
+          <p class="message" id="message"></p>
+          <p class="detail mono" id="detail" title=""></p>
+        </div>
+
+        <div class="actions">
+          <button id="start" class="btn btn-primary" type="button">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11"/><path d="M7.5 10.5 12 15l4.5-4.5"/><path d="M5 19.5h14"/></svg>
+            <span id="startLabel">Descarregar</span>
+          </button>
+          <button id="pause" class="btn hidden" type="button">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5v14"/><path d="M15 5v14"/></svg>
+            Pausar
+          </button>
+          <button id="cancel" class="btn btn-danger hidden" type="button">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12"/><path d="M18 6 6 18"/></svg>
+            Cancelar
+          </button>
+          <button id="open" class="btn hidden" type="button">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 7.5a2 2 0 0 1 2-2h4l2 2.2h7a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/></svg>
+            Abrir pasta
+          </button>
+          <button id="clean" class="btn btn-ghost hidden" type="button">Limpar parciais</button>
+          <button id="removeFinal" class="btn btn-danger hidden" type="button">Remover ISO</button>
+        </div>
+      </section>
+
+      <aside class="side">
+        <section class="panel info-panel" aria-label="Informação do ficheiro">
+          <div class="panel-head">
+            <h2 class="panel-title">Ficheiro</h2>
+            <button id="copySha" class="icon-btn" type="button" title="Copiar SHA-256" aria-label="Copiar SHA-256">
+              <svg class="icon icon-copy" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="11" height="11" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>
+              <svg class="icon icon-check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>
+            </button>
+          </div>
+          <div class="panel-body">
+            <div class="field">
+              <span class="field-label">Nome</span>
+              <span class="field-value mono" id="isoName">Anymous-18.1-r4-amd64.iso</span>
+            </div>
+            <div class="field-grid">
+              <div class="field">
+                <span class="field-label">Tamanho</span>
+                <span class="field-value mono" id="totalSize">3,9 GB</span>
+              </div>
+              <div class="field">
+                <span class="field-label">Partes</span>
+                <span class="field-value mono" id="partsCount">2</span>
+              </div>
+            </div>
+            <div class="sha-box">
+              <span class="field-label">SHA-256</span>
+              <code class="sha-value mono" id="sha">—</code>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel dest-panel" aria-label="Pasta de destino">
+          <div class="panel-head">
+            <h2 class="panel-title">Destino</h2>
+            <button id="choose" class="btn btn-small" type="button">Alterar…</button>
+          </div>
+          <div class="panel-body">
+            <div class="dest-path mono" id="destPath" title="">—</div>
+            <div class="ventoy-box hidden" id="ventoyBox"></div>
+            <p class="hint">O ficheiro é gravado diretamente na pasta escolhida. Sem <code>dd</code>, sem alterar partições.</p>
+          </div>
+        </section>
+
+        <section class="panel note-panel">
+          <div class="note-icon" aria-hidden="true">
+            <svg class="icon icon-lg" viewBox="0 0 24 24"><path d="M12 3 5.5 5.7v5.1c0 4.3 2.8 7.7 6.5 9.7 3.7-2 6.5-5.4 6.5-9.7V5.7z"/><path d="m9 12 2.2 2.2L15.2 10"/></svg>
+          </div>
+          <div>
+            <h3>Transferência verificada</h3>
+            <p>Duas partes oficiais do GitHub, retomáveis a qualquer momento. A ISO final só aparece depois de o SHA-256 bater certo.</p>
+          </div>
+        </section>
+      </aside>
+    </main>
+
+    <footer class="footer">
+      <span>Anymous 18.1-r4 <span class="sep">·</span> 2 partes <span class="sep">·</span> 3,90 GB</span>
+      <span class="footer-note">Verificação SHA-256 antes de concluir</span>
+    </footer>
+  </div>
+
+  <div class="modal-backdrop hidden" id="pickerBackdrop">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="pickerTitle">
+      <header class="modal-head">
+        <h2 id="pickerTitle">Escolher pasta de destino</h2>
+        <button class="icon-btn" id="pickerClose" type="button" aria-label="Fechar">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12"/><path d="M18 6 6 18"/></svg>
+        </button>
+      </header>
+      <div class="picker-body">
+        <nav class="picker-side" id="pickerSide" aria-label="Atalhos"></nav>
+        <div class="picker-main">
+          <div class="picker-bar">
+            <button class="icon-btn" id="pickerUp" type="button" title="Pasta acima" aria-label="Pasta acima">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5"/><path d="m6 11 6-6 6 6"/></svg>
+            </button>
+            <div class="crumbs" id="pickerCrumbs"></div>
+          </div>
+          <div class="picker-list" id="pickerList"></div>
+          <div class="picker-new hidden" id="pickerNew">
+            <input id="pickerNewName" type="text" maxlength="120" placeholder="Nome da nova pasta" autocomplete="off" spellcheck="false">
+            <button class="btn btn-small btn-primary" id="pickerNewCreate" type="button">Criar</button>
+            <button class="btn btn-small" id="pickerNewCancel" type="button">Cancelar</button>
+          </div>
+        </div>
+      </div>
+      <footer class="modal-foot">
+        <span class="picker-status" id="pickerStatus"></span>
+        <div class="modal-actions">
+          <button class="btn" id="pickerNewBtn" type="button">
+            <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+            Nova pasta
+          </button>
+          <button class="btn" id="pickerCancel" type="button">Cancelar</button>
+          <button class="btn btn-primary" id="pickerSelect" type="button">Selecionar pasta</button>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

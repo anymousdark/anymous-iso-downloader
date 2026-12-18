@@ -1,0 +1,24 @@
+{
+  "name": "anymous-iso-downloader",
+  "productName": "Anymous ISO Downloader",
+  "version": "1.0.2",
+  "description": "Descarregador gráfico da ISO Anymous 18.1-r4 com verificação SHA-256.",
+  "main": "main.js",
+  "author": "Anymous",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "test": "node test/downloader.test.js",
+    "screenshot": "bash scripts/screenshot.sh",
+    "icons": "bash scripts/make-icons.sh",
+    "build:linux": "bash scripts/build-linux.sh",
+    "build:win": "bash scripts/build-win.sh",
+    "build:win:manual": "bash scripts/build-win-manual.sh",
+    "checksums": "bash scripts/checksums.sh",
+    "build": "npm run build:linux && npm run build:win && npm run checksums"
+  },
+  "devDependencies": {
+    "electron": "45.7.0"
+  }
+}

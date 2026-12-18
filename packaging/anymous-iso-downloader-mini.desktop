@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Anymous ISO Downloader (mini)
+GenericName=Descarregador da ISO mini
+Comment=Descarrega e verifica a ISO Anymous 18.5-mini
+Exec=env ANYMOUS_ISO_EDITION=mini /opt/anymous-iso-downloader/anymous-iso-downloader
+Icon=anymous-iso-downloader
+Terminal=false
+Categories=Utility;Network;
+Keywords=Anymous;ISO;mini;download;Ventoy;SHA256;
+StartupNotify=true
+StartupWMClass=anymous-iso-downloader
